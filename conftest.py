@@ -19,5 +19,4 @@ def logged_in_page(page):
     page.fill("#password", "secret_sauce")
     page.click("#login-button")
     
-    # ලොග් වුණාට පස්සේ ඒ පේජ් එක ටෙස්ට් එකට දෙනවා
     yield page
