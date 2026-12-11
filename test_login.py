@@ -1,35 +1,16 @@
-def test_login_success(page):
-    # use the page fixture to perform login test
-    
-    # go to saucedemo.com
-    page.goto("https://www.saucedemo.com/")
-    
-    # fill username and password
-    page.fill("#user-name", "standard_user")
-    page.fill("#password", "secret_sauce")
-    
-    # click login button
-    page.click("#login-button")
-    
-    # check title
+def test_login_success(logged_in_page):
+    page = logged_in_page
     assert page.title() == "Swag Labs"
-    
-    print("✅ Test Passed! Login successful!")
+    print("✅ Login Test Passed!")
 
 
-def test_login_invalid_password(page):
-    # new test for invalid login
+def test_checkout_empty_fields(logged_in_page):
+    page = logged_in_page
+    page.locator(".btn_inventory").first.click()
+    page.click(".shopping_cart_link")
+    page.click("#checkout")
+    page.click("#continue")
     
-    page.goto("https://www.saucedemo.com/")
-    
-    page.fill("#user-name", "standard_user")
-    page.fill("#password", "wrong_password") # වැරදි password!
-    
-    page.click("#login-button")
-    
-    # this time we expect an error message to appear
-    # check if the error message is visible
     error_message = page.locator("h3[data-test='error']")
-    assert error_message.is_visible()
-    
-    print("✅ Test Passed! Invalid login blocked correctly.")
+    assert "First Name is required" in error_message.inner_text()
+    print("✅ Checkout Test Passed!")
